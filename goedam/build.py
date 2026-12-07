@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = os.path.join(ROOT, "dist", "goedam")
 SRC = os.path.join(ROOT, "goedam", "원고.md")
 ORDER = ["ep2", "ep2-rescue-1", "ep2-rescue-2", "ep2-rescue-3", "ep2-explore-1", "ep2-explore-2", "ep2-explore-3",
-         "ep3-rescue", "ep3-rescue-summary", "ep3-explore", "ep3-explore-summary", "ep3-common"]
+         "ep3-rescue", "ep3-rescue-summary", "ep3-explore", "ep3-explore-summary", "ep3-common", "ep4"]
 ITEMS = {"도장": "stamp", "담요": "blanket", "신발": "shoes", "노리개": "mirror", "등불": "lantern", "깃발": "flag"}
 ITEMS_KO = {v: k for k, v in ITEMS.items()}
 GAP, GAP2 = '<div class="gap"></div>', '<div class="gap2"></div>'
@@ -159,6 +159,7 @@ HEAD = """# 괴담에 떨어져도 수행평가를 해야 하는구나 · 원고
     :::알림 백운 선배                 ← 휴대폰 잠금화면 알림 (보낸 사람). 안쪽은 알림 글
     :::면접 재난복구지원국            ← 면접 질문지 (기관 이름). 안쪽 '- 질문' 줄
     :::보고서 구조 3팀 · 수색 보고서   ← 보고서 발췌 종이 (제목). 안쪽 '- 내용' 줄
+    :::보고서 구매 | 사내 물품 구매 시스템  ← 왼쪽 위 '보고서' 대신 다른 이름표 (이름표 | 제목)
     :::거울                          ← 노리개 거울로 들여다본 모습 (허수아비 인형 속)
     :::얼어붙음                      ← 줄마다 점점 느리게·작게·흐리게 굳어 가며 나타나고, 마지막 줄은 뚝 끊김
     :::매뉴얼 어둠 탈출 매뉴얼 · 폐병원  ← 탐사 매뉴얼 카드. 안쪽 '1. 내용' 줄 (4.1·4.2처럼 갈래는 나란히)
@@ -220,7 +221,9 @@ def article_to_md(body):
                 out.append(":::알림 " + html.unescape(re.search(r'aria-label="휴대폰 알림: (.*?)"', l).group(1)))
                 out += article_to_md("\n".join(body_lines[1:]))
             elif kind in ("interview", "report"):
-                out.append(":::%s %s" % ("면접" if kind == "interview" else "보고서", html.unescape(re.search(r'aria-label="[^:]+: (.*?)"', l).group(1))))
+                lab = re.search(r'aria-label="([^:]+): (.*?)"', l)
+                tag = "" if lab.group(1) in ("면접 질문", "보고서") else html.unescape(lab.group(1)) + " | "
+                out.append(":::%s %s%s" % ("면접" if kind == "interview" else "보고서", tag, html.unescape(lab.group(2))))
                 out += ["- " + inline_to_md(x) for x in re.findall(r"<li>(.*?)</li>", body_lines[1])]
             elif kind == "manual":
                 out.append(":::매뉴얼 " + html.unescape(re.search(r'aria-label="매뉴얼: (.*?)"', l).group(1)))
@@ -328,6 +331,7 @@ def md_to_article(lines, live=False):
                 out.append(md_to_article(inner).rstrip("\n"))
             elif kind in ("interview", "report"):
                 label = "면접 질문" if kind == "interview" else "보고서"
+                if kind == "report" and " | " in arg: label, arg = [x.strip() for x in arg.split(" | ", 1)]   # :::보고서 구매 | 제목  ← 왼쪽 위 이름표 바꾸기
                 out.append('<div class="%s" role="group" aria-label="%s: %s">' % (kind, label, html.escape(arg)))
                 out.append('<div class="%s-head" aria-hidden="true"><span>%s</span><b>%s</b></div>' % (kind[:2] if kind == "interview" else "rp", label, md_to_inline(arg)))
                 tag = "ol" if kind == "interview" else "ul"

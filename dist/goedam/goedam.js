@@ -530,12 +530,13 @@ window.goedamChars=function(el){
       {d:"explore",t:"전략탐사팀",n:[["ep2-explore-1","1/3"],["ep2-explore-2","2/3"],["ep2-explore-3","3/3"]]}]]]},
     {no:"ep.2",t:"두 번째 괴담",href:"ep3",rows:[["fork",[
       {d:"rescue",t:"특수구조과",n:[["ep3-rescue","원문"]],alt:["ep3-rescue-summary","요약본 (약 2분)"]},
-      {d:"explore",t:"전략탐사팀",n:[["ep3-explore","원문"]],alt:["ep3-explore-summary","요약본 (약 2분)"]}]],["one","ep3-common","공통 스토리"]]}
+      {d:"explore",t:"전략탐사팀",n:[["ep3-explore","원문"]],alt:["ep3-explore-summary","요약본 (약 2분)"]}]],["one","ep3-common","공통 스토리"]]},
+    {no:"ep.3",t:"세 번째 이야기",rows:[["one","ep4","공통 스토리"]]}
   ];
   var NAME={"ep2":"ep.1 공통 스토리","ep2-rescue-1":"ep.1 특수구조과 1/3","ep2-rescue-2":"ep.1 특수구조과 2/3","ep2-rescue-3":"ep.1 특수구조과 3/3",
     "ep2-explore-1":"ep.1 전략탐사팀 1/3","ep2-explore-2":"ep.1 전략탐사팀 2/3","ep2-explore-3":"ep.1 전략탐사팀 3/3",
-    "ep3-rescue":"ep.2 특수구조과","ep3-rescue-summary":"ep.2 특수구조과 요약본","ep3-explore":"ep.2 전략탐사팀","ep3-explore-summary":"ep.2 전략탐사팀 요약본","ep3-common":"ep.2 공통 스토리"};
-  var CHAIN={rescue:["ep2","ep2-rescue-1","ep2-rescue-2","ep2-rescue-3","ep3-rescue","ep3-common"],explore:["ep2","ep2-explore-1","ep2-explore-2","ep2-explore-3","ep3-explore","ep3-common"]};
+    "ep3-rescue":"ep.2 특수구조과","ep3-rescue-summary":"ep.2 특수구조과 요약본","ep3-explore":"ep.2 전략탐사팀","ep3-explore-summary":"ep.2 전략탐사팀 요약본","ep3-common":"ep.2 공통 스토리","ep4":"ep.3 공통 스토리"};
+  var CHAIN={rescue:["ep2","ep2-rescue-1","ep2-rescue-2","ep2-rescue-3","ep3-rescue","ep3-common","ep4"],explore:["ep2","ep2-explore-1","ep2-explore-2","ep2-explore-3","ep3-explore","ep3-common","ep4"]};
   var KEY="goedam-progress", get=function(){ try{ return JSON.parse(localStorage.getItem(KEY)||"{}"); }catch(e){ return {}; } },
       put=function(s){ try{ localStorage.setItem(KEY,JSON.stringify(s)); }catch(e){} };
   var dept=""; try{ dept=localStorage.getItem("goedam-dept")||""; }catch(e){}
